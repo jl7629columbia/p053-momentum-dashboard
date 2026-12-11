@@ -1,0 +1,54 @@
+{
+ "status": "PASS_USING_EXISTING_PIPELINE_OUTPUTS",
+ "started_utc": "2026-12-07T16:43:11.972351+00:00",
+ "steps": [
+  {
+   "name": "test_project_paths",
+   "exit_code": 0
+  },
+  {
+   "name": "test_portfolio_accounting",
+   "exit_code": 0
+  },
+  {
+   "name": "test_strategies",
+   "exit_code": 0
+  },
+  {
+   "name": "test_momentum_figures",
+   "exit_code": 0
+  },
+  {
+   "name": "test_timing_regimes",
+   "exit_code": 0
+  },
+  {
+   "name": "test_capacity_sensitivity",
+   "exit_code": 0
+  },
+  {
+   "name": "test_execution_costs",
+   "exit_code": 0
+  },
+  {
+   "name": "verify_full_ledger",
+   "exit_code": 0
+  },
+  {
+   "name": "test_exploratory",
+   "exit_code": 0
+  },
+  {
+   "name": "test_value_momentum",
+   "exit_code": 0
+  },
+  {
+   "name": "test_final_comparison",
+   "exit_code": 0
+  },
+  {
+   "name": "compare_main_metrics",
+   "exit_code": 0
+  }
+ ]
+}

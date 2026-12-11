@@ -1,0 +1,54 @@
+{
+  "version": "selection15_20261206",
+  "candidate_count": 15,
+  "selected": "Dynamic half WML + half HML Devil",
+  "highest_net_sharpe": "DM2016",
+  "previous_selected": "DM2016, monthly rebalancing",
+  "added_candidate": "Dynamic half WML + half HML Devil",
+  "selection_start": "1935-01-02",
+  "selection_end": "2023-12-29",
+  "common_trading_days": 23126,
+  "bootstrap_reps": 2000,
+  "block_lengths": [
+    21,
+    63,
+    252
+  ],
+  "eligible_ties": [
+    "DM2016",
+    "DM2016, monthly rebalancing",
+    "DM2016 hedge + timing",
+    "skt: k+risk",
+    "skt: risk x Ib",
+    "Dynamic half WML + half HML Devil"
+  ],
+  "net_return_columns": [
+    "WML constant 1x",
+    "WML vol-matched",
+    "WML 3-factor hedged",
+    "BS2015",
+    "cdVol",
+    "DM2016",
+    "DM2016, monthly rebalancing",
+    "DM2016 hedge + timing",
+    "skt: k+risk",
+    "skt: mu+risk",
+    "skt: risk x Ib",
+    "WML + panic overlay",
+    "WIN 3f-hedged, static",
+    "WIN 3f-hedged, BS2015",
+    "Dynamic half WML + half HML Devil"
+  ],
+  "selection_rule": "Adjusted p < .05 vs constant WML, no worse drawdown; among p > .10 ties with the highest-Sharpe candidate, lowest turnover.",
+  "research_status": "Retrospective expansion from 14 to 15 after inspecting the value comparison; not preregistered or a clean out-of-sample test.",
+  "value_assumptions": {
+    "monthly_internal_turnover_per_unit": 0.44,
+    "annual_borrow": 0.015,
+    "stock_cost_bp": 10.0,
+    "pre2006_stress": "Both sleeves' internal re-sort proxies x1.5; observed outer resizing unchanged.",
+    "financing_proxy": "1% annual spread above abs(q)=1 across both sleeves in stress; gross stock exposure is 2*abs(q).",
+    "no_traded_factor_hedge": true,
+    "capacity": "Unavailable: factor returns only; no HML Devil stock holdings/ADV."
+  },
+  "execution_diagnostics_scope": "Notebook J/K and execution/capacity follow-ups remain DM2016-specific; they do not validate HML Devil execution."
+}

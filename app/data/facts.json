@@ -1,0 +1,12 @@
+{
+ "strategy_days": 390930,
+ "combo_full_weight_share": 0.9092940878805769,
+ "combo_last_date": "2026-03-31",
+ "combo_last_scale": 1.0,
+ "dm_last_weight": 0.20326010315116189,
+ "rebound_2009": {
+  "Dynamic half WML + half HML Devil": 0.10897972126098687,
+  "DM2016, monthly rebalancing": 0.09090494230439772,
+  "WML constant 1x": -0.8302820274818202
+ }
+}

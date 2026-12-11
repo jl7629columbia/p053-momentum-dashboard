@@ -1,0 +1,113 @@
+table,strategy,metric,baseline,integrated,change,within_1e-8
+headline_1935-2023,DM2016,Sharpe net,1.088590666637529,1.088590666637529,0.0,True
+headline_1935-2023,"DM2016, monthly rebalancing",Sharpe net,1.088431689244234,1.088431689244234,0.0,True
+headline_1935-2023,skt: risk x Ib,Sharpe net,1.043164807499543,1.043164807499545,1.9984014443252818e-15,True
+headline_1935-2023,BS2015,Sharpe net,0.9942915464905915,0.9942915464905915,0.0,True
+headline_1935-2023,skt: k+risk,Sharpe net,0.993334663791083,0.9933346637910817,-1.3322676295501878e-15,True
+headline_1935-2023,cdVol,Sharpe net,0.9893798359366379,0.9893798359366379,0.0,True
+headline_1935-2023,DM2016 hedge + timing,Sharpe net,0.9716351993396908,0.9716351993396908,0.0,True
+headline_1935-2023,WML 3-factor hedged,Sharpe net,0.832406738376015,0.832406738376015,0.0,True
+headline_1935-2023,WML + panic overlay,Sharpe net,0.8021743438406417,0.8021743438406417,0.0,True
+headline_1935-2023,WML vol-matched,Sharpe net,0.6603078781863083,0.6603078781863083,0.0,True
+headline_1935-2023,WML constant 1x,Sharpe net,0.6351980970122544,0.6351980970122544,0.0,True
+headline_1935-2023,"WIN 3f-hedged, BS2015",Sharpe net,0.6062308300973699,0.6062308300973699,0.0,True
+headline_1935-2023,skt: mu+risk,Sharpe net,0.5604155045163373,0.5604155045163481,1.0880185641326534e-14,True
+headline_1935-2023,"WIN 3f-hedged, static",Sharpe net,0.4894635893114185,0.4894635893114185,0.0,True
+headline_2006-2026,"DM2016, monthly rebalancing",Sharpe net,0.5972335078568303,0.5978192087974584,0.0005857009406281533,False
+headline_2006-2026,DM2016,Sharpe net,0.5176743666117615,0.517889241013539,0.0002148744017774762,False
+headline_2006-2026,skt: risk x Ib,Sharpe net,0.5072793662398882,0.5076428202746149,0.0003634540347267068,False
+headline_2006-2026,BS2015,Sharpe net,0.480746110992159,0.480449575482272,-0.00029653550988700816,False
+headline_2006-2026,cdVol,Sharpe net,0.4554930005959366,0.4548125359818294,-0.0006804646141072013,False
+headline_2006-2026,WML + panic overlay,Sharpe net,0.4365875684373176,0.4355467667043429,-0.0010408017329747166,False
+headline_2006-2026,DM2016 hedge + timing,Sharpe net,0.4315404676017049,0.4318127813176045,0.00027231371589958586,False
+headline_2006-2026,WML 3-factor hedged,Sharpe net,0.2864396378353534,0.286339705387512,-9.993244784139987e-05,False
+headline_2006-2026,skt: k+risk,Sharpe net,0.2823953398430668,0.2840829704621893,0.001687630619122471,False
+headline_2006-2026,WML constant 1x,Sharpe net,0.2321832576444338,0.2310004883243872,-0.0011827693200466005,False
+headline_2006-2026,WML vol-matched,Sharpe net,0.225508832310938,0.2243614795388894,-0.001147352772048582,False
+headline_2006-2026,"WIN 3f-hedged, static",Sharpe net,0.2116900841695999,0.2137541440057986,0.0020640598361987006,False
+headline_2006-2026,"WIN 3f-hedged, BS2015",Sharpe net,0.1863550957244214,0.1877285105967996,0.001373414872378187,False
+headline_2006-2026,skt: mu+risk,Sharpe net,-0.413902298471624,-0.4153816149700361,-0.0014793164984120977,False
+headline_2024-2026,WML vol-matched,Sharpe net,0.8359995545441962,0.8301140936362491,-0.00588546090794706,False
+headline_2024-2026,WML constant 1x,Sharpe net,0.8334590121864297,0.8277124035098128,-0.0057466086766169155,False
+headline_2024-2026,WML + panic overlay,Sharpe net,0.7939828147874847,0.7879426104594147,-0.0060402043280699536,False
+headline_2024-2026,BS2015,Sharpe net,0.7743679028935939,0.7730666894662865,-0.0013012134273073794,False
+headline_2024-2026,"WIN 3f-hedged, BS2015",Sharpe net,0.7739264457894863,0.7850333449808661,0.011106899191379749,False
+headline_2024-2026,"WIN 3f-hedged, static",Sharpe net,0.7472868688864455,0.7584262039594508,0.011139335073005352,False
+headline_2024-2026,cdVol,Sharpe net,0.7415781843987054,0.7358513913718051,-0.005726793026900268,False
+headline_2024-2026,"DM2016, monthly rebalancing",Sharpe net,0.7173703905323053,0.7280271460736294,0.010656755541324059,False
+headline_2024-2026,DM2016 hedge + timing,Sharpe net,0.7137953671739621,0.7173697020325512,0.0035743348585891566,False
+headline_2024-2026,WML 3-factor hedged,Sharpe net,0.6904346768385956,0.6938342163455377,0.003399539506942051,False
+headline_2024-2026,DM2016,Sharpe net,0.6857497243486453,0.6915177448041471,0.005768020455501732,False
+headline_2024-2026,skt: risk x Ib,Sharpe net,0.5896903112837067,0.5976295983639883,0.007939287080281576,False
+headline_2024-2026,skt: mu+risk,Sharpe net,-0.782769329308896,-0.807559908386012,-0.024790579077116015,False
+headline_2024-2026,skt: k+risk,Sharpe net,-2.137354739782642,-2.149098018460057,-0.011743278677414981,False
+selection_bootstrap,WML constant 1x,p adjusted (21d),,,,True
+selection_bootstrap,WML constant 1x,p adjusted (63d),,,,True
+selection_bootstrap,WML constant 1x,p adjusted (252d),,,,True
+selection_bootstrap,WML vol-matched,p adjusted (21d),0.8325,0.8455,0.013000000000000012,False
+selection_bootstrap,WML vol-matched,p adjusted (63d),0.8335,0.848,0.014499999999999957,False
+selection_bootstrap,WML vol-matched,p adjusted (252d),0.813,0.8255,0.012500000000000067,False
+selection_bootstrap,WML 3-factor hedged,p adjusted (21d),0.2325,0.237,0.004499999999999976,False
+selection_bootstrap,WML 3-factor hedged,p adjusted (63d),0.246,0.2545,0.008500000000000008,False
+selection_bootstrap,WML 3-factor hedged,p adjusted (252d),0.269,0.277,0.008000000000000007,False
+selection_bootstrap,BS2015,p adjusted (21d),0.0265,0.0265,0.0,True
+selection_bootstrap,BS2015,p adjusted (63d),0.026,0.0265,0.0005000000000000004,False
+selection_bootstrap,BS2015,p adjusted (252d),0.0415,0.0415,0.0,True
+selection_bootstrap,cdVol,p adjusted (21d),0.0275,0.0275,0.0,True
+selection_bootstrap,cdVol,p adjusted (63d),0.0295,0.0295,0.0,True
+selection_bootstrap,cdVol,p adjusted (252d),0.043,0.043,0.0,True
+selection_bootstrap,DM2016,p adjusted (21d),0.002,0.002,0.0,True
+selection_bootstrap,DM2016,p adjusted (63d),0.0015,0.0015,0.0,True
+selection_bootstrap,DM2016,p adjusted (252d),0.012,0.012,0.0,True
+selection_bootstrap,"DM2016, monthly rebalancing",p adjusted (21d),0.002,0.002,0.0,True
+selection_bootstrap,"DM2016, monthly rebalancing",p adjusted (63d),0.0015,0.0015,0.0,True
+selection_bootstrap,"DM2016, monthly rebalancing",p adjusted (252d),0.012,0.012,0.0,True
+selection_bootstrap,DM2016 hedge + timing,p adjusted (21d),0.0355,0.036,0.0005000000000000004,False
+selection_bootstrap,DM2016 hedge + timing,p adjusted (63d),0.04,0.04,0.0,True
+selection_bootstrap,DM2016 hedge + timing,p adjusted (252d),0.053,0.053,0.0,True
+selection_bootstrap,skt: k+risk,p adjusted (21d),0.0265,0.0265,0.0,True
+selection_bootstrap,skt: k+risk,p adjusted (63d),0.027,0.027,0.0,True
+selection_bootstrap,skt: k+risk,p adjusted (252d),0.042,0.042,0.0,True
+selection_bootstrap,skt: mu+risk,p adjusted (21d),1.0,1.0,0.0,True
+selection_bootstrap,skt: mu+risk,p adjusted (63d),1.0,1.0,0.0,True
+selection_bootstrap,skt: mu+risk,p adjusted (252d),1.0,1.0,0.0,True
+selection_bootstrap,skt: risk x Ib,p adjusted (21d),0.0095,0.0095,0.0,True
+selection_bootstrap,skt: risk x Ib,p adjusted (63d),0.0105,0.0105,0.0,True
+selection_bootstrap,skt: risk x Ib,p adjusted (252d),0.0235,0.0235,0.0,True
+selection_bootstrap,WML + panic overlay,p adjusted (21d),0.325,0.3345,0.009500000000000008,False
+selection_bootstrap,WML + panic overlay,p adjusted (63d),0.328,0.337,0.009000000000000008,False
+selection_bootstrap,WML + panic overlay,p adjusted (252d),0.3595,0.366,0.006500000000000006,False
+selection_bootstrap,"WIN 3f-hedged, static",p adjusted (21d),1.0,1.0,0.0,True
+selection_bootstrap,"WIN 3f-hedged, static",p adjusted (63d),1.0,1.0,0.0,True
+selection_bootstrap,"WIN 3f-hedged, static",p adjusted (252d),1.0,1.0,0.0,True
+selection_bootstrap,"WIN 3f-hedged, BS2015",p adjusted (21d),1.0,1.0,0.0,True
+selection_bootstrap,"WIN 3f-hedged, BS2015",p adjusted (63d),1.0,1.0,0.0,True
+selection_bootstrap,"WIN 3f-hedged, BS2015",p adjusted (252d),1.0,1.0,0.0,True
+capacity_candidates,WML constant 1x,"capacity low ($M, 1-day trading)",39.57432920224673,40.09704323386605,0.5227140316193228,False
+capacity_candidates,WML constant 1x,"capacity high ($M, 5-day trading)",197.8716460112337,200.4852161693302,2.613570158096479,False
+capacity_candidates,WML vol-matched,"capacity low ($M, 1-day trading)",52.50898351737961,53.20254378798664,0.6935602706070298,False
+capacity_candidates,WML vol-matched,"capacity high ($M, 5-day trading)",262.5449175868981,266.0127189399332,3.4678013530350995,False
+capacity_candidates,WML 3-factor hedged,"capacity low ($M, 1-day trading)",44.12876098395259,44.71163182546208,0.5828708415094894,False
+capacity_candidates,WML 3-factor hedged,"capacity high ($M, 5-day trading)",220.643804919763,223.5581591273104,2.9143542075474045,False
+capacity_candidates,BS2015,"capacity low ($M, 1-day trading)",34.69045211691402,35.14865788945051,0.45820577253649475,False
+capacity_candidates,BS2015,"capacity high ($M, 5-day trading)",173.4522605845701,175.7432894472526,2.2910288626825093,False
+capacity_candidates,cdVol,"capacity low ($M, 1-day trading)",36.32837728950488,36.80821745200362,0.4798401624987392,False
+capacity_candidates,cdVol,"capacity high ($M, 5-day trading)",181.6418864475244,184.0410872600181,2.3992008124936888,False
+capacity_candidates,DM2016,"capacity low ($M, 1-day trading)",31.18018603054939,31.59202676355021,0.4118407330008189,False
+capacity_candidates,DM2016,"capacity high ($M, 5-day trading)",155.900930152747,157.960133817751,2.0592036650039915,False
+capacity_candidates,"DM2016, monthly rebalancing","capacity low ($M, 1-day trading)",31.34851806561301,31.76258219742999,0.41406413181697843,False
+capacity_candidates,"DM2016, monthly rebalancing","capacity high ($M, 5-day trading)",156.7425903280651,158.81291098715,2.0703206590848993,False
+capacity_candidates,DM2016 hedge + timing,"capacity low ($M, 1-day trading)",25.62117794901376,25.95959301480354,0.338415065789782,False
+capacity_candidates,DM2016 hedge + timing,"capacity high ($M, 5-day trading)",128.1058897450688,129.7979650740177,1.6920753289489028,False
+capacity_candidates,skt: k+risk,"capacity low ($M, 1-day trading)",29.34403554001528,29.73162364145141,0.38758810143612976,False
+capacity_candidates,skt: k+risk,"capacity high ($M, 5-day trading)",146.7201777000764,148.658118207257,1.937940507180599,False
+capacity_candidates,skt: mu+risk,"capacity low ($M, 1-day trading)",34.87581876254565,35.33647293404756,0.4606541715019148,False
+capacity_candidates,skt: mu+risk,"capacity high ($M, 5-day trading)",174.3790938127283,176.6823646702378,2.3032708575094887,False
+capacity_candidates,skt: risk x Ib,"capacity low ($M, 1-day trading)",36.55265986961434,37.03546244876137,0.48280257914703384,False
+capacity_candidates,skt: risk x Ib,"capacity high ($M, 5-day trading)",182.7632993480717,185.1773122438069,2.4140128957351976,False
+capacity_candidates,WML + panic overlay,"capacity low ($M, 1-day trading)",52.50898267542442,53.20254293491055,0.6935602594861265,False
+capacity_candidates,WML + panic overlay,"capacity high ($M, 5-day trading)",262.5449133771221,266.0127146745528,3.4678012974306966,False
+capacity_candidates,"WIN 3f-hedged, static","capacity low ($M, 1-day trading)",442.0102205181364,442.1978138969302,0.18759337879379245,False
+capacity_candidates,"WIN 3f-hedged, static","capacity high ($M, 5-day trading)",2210.051102590682,2210.989069484651,0.937966893968678,False
+capacity_candidates,"WIN 3f-hedged, BS2015","capacity low ($M, 1-day trading)",367.9543989301798,368.1105623077063,0.15616337752646814,False
+capacity_candidates,"WIN 3f-hedged, BS2015","capacity high ($M, 5-day trading)",1839.771994650899,1840.552811538532,0.7808168876331365,False
