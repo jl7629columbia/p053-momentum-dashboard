@@ -154,3 +154,20 @@ h3{font-size:1.15rem!important;font-weight:750;margin-top:1.4rem!important;paddi
 header[data-testid="stHeader"]{overflow:visible}
 
 [data-testid="stSliderThumbValue"] p,[data-testid="stSliderTickBar"] p{white-space:nowrap;width:max-content;font-size:.8rem;margin:0}
+
+/* Compact sizing so the page reads well at 100% browser zoom on laptop screens */
+html{font-size:14.5px}
+.block-container{max-width:1180px;padding:1rem 1.6rem 3rem}
+.course{font-size:1.55rem}
+.hero-title{font-size:2rem}
+.sec h2{font-size:1.5rem!important}
+.kpi .v{font-size:1.5rem}
+.kpi .l{white-space:normal}
+.cmp{font-size:.84rem}
+.cmp th{white-space:normal;letter-spacing:.04em;padding:.45rem .55rem;vertical-align:bottom}
+.cmp td{padding:.4rem .55rem}
+.pipe .step span,.pipe .step small{font-size:.8rem}
+@media (max-width:1400px){
+  .kpis{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+  .tiles{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+}

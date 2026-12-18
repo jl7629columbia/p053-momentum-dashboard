@@ -90,7 +90,8 @@ def mdrawdown(r):
 
 # ---------- plotting helpers ----------
 def layout(fig, height=360, legend=True):
-    fig.update_layout(height=height, font=dict(family=FONT, size=13, color=INK), paper_bgcolor="rgba(0,0,0,0)",
+    fig.update_traces(textfont_size=11, selector=dict(type="bar"))
+    fig.update_layout(height=height, font=dict(family=FONT, size=12, color=INK), paper_bgcolor="rgba(0,0,0,0)",
                       plot_bgcolor="rgba(0,0,0,0)", margin=dict(l=8, r=16, t=36, b=12), showlegend=legend,
                       legend=dict(orientation="h", y=1.12, x=0, bgcolor="rgba(0,0,0,0)"), hovermode="x unified",
                       hoverlabel=dict(font_family=FONT, bgcolor="white", font_color=INK))
@@ -334,7 +335,7 @@ section("value", "C · Accomplishment 3 · Value as a crash offset", "Value rise
 left, right = st.columns([1.3, 1], gap="large")
 with left:
     states = [("Bull markets", "Bull markets"), ("Bear, market falls", "Bear markets, market down"), ("Bear, market rebounds", "Bear-market rebounds (market up)")]
-    xl = [f"{a} (n={int(mech.loc[b, 'Months'])})" for a, b in states]
+    xl = [f"{a}<br>(n={int(mech.loc[b, 'Months'])})" for a, b in states]
     f = go.Figure([go.Bar(name="WML (momentum)", x=xl, y=[mech.loc[b, "Mean WML %"] for _, b in states], marker_color=NAVY,
                           text=[f"{mech.loc[b, 'Mean WML %']:.1f}" for _, b in states], textposition="outside", cliponaxis=False),
                    go.Bar(name="HML Devil (value)", x=xl, y=[mech.loc[b, "Mean HML Devil %"] for _, b in states], marker_color=ORANGE,
@@ -487,7 +488,7 @@ left, right = st.columns(2, gap="large")
 with left:
     jg = pd.read_csv(DATA / "J_gain_change.csv"); jg = jg[jg["Later period"] == "2016-2026"].set_index("Strategy")
     jj = jg.loc[["DM2016", "BS2015", "cdVol"]]
-    xl = [f"{nm} (p = {jj.loc[k, 'p-value']:.2f})" for k, nm in [("DM2016", "Daily DM2016"), ("BS2015", "BS2015"), ("cdVol", "Downside vol")]]
+    xl = [f"{nm}<br>(p = {jj.loc[k, 'p-value']:.2f})" for k, nm in [("DM2016", "Daily DM2016"), ("BS2015", "BS2015"), ("cdVol", "Downside vol")]]
     f = go.Figure([go.Bar(name="1935–2015", x=xl, y=jj["Gain before"], marker_color=GREY, text=jj["Gain before"].round(2), textposition="outside", cliponaxis=False),
                    go.Bar(name="2016 – Mar 2026", x=xl, y=jj["Gain after"], marker_color=NAVY, text=jj["Gain after"].round(2), textposition="outside", cliponaxis=False)])
     f = layout(f, 300); f.update_layout(barmode="group", hovermode="closest"); f.update_yaxes(title="Sharpe minus vol-scaled WML")
