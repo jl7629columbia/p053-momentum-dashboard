@@ -139,7 +139,9 @@ html('<div class="wsdiv" id="followups"></div><div class="wskick"><span class="k
      '<div class="wstitle">Occudo questions from December 1: execution timing has negligible effect; deciles retained; look-back choices tested</div>'
      '<div class="wsq">Script: scripts/research/review_followups.py. Outputs: results/mt_followups/.</div>')
 L = lag.set_index(["strategy", "sample"])
-sel_full, sel_live = L.loc[(SEL, "1935-2023")], L.loc[(SEL, "2006-2026")]
+LC = pd.read_csv(DATA / "report" / "execution_lag_current.csv").set_index(["strategy", "sample"])   # re-run inside the final cost ledger (report Table 44)
+sel_full, sel_live = LC.loc[(SEL, "1935-2023")].rename({"base": "net Sharpe, base", "plus one day": "net Sharpe, +1 day"}), \
+    LC.loc[(SEL, "2006-2026")].rename({"base": "net Sharpe, base", "plus one day": "net Sharpe, +1 day"})
 mu = L.loc[("skt: mu+risk", "1935-2023")]
 q = qd.set_index("construction")
 dec, qui = q.iloc[0], q.iloc[1]

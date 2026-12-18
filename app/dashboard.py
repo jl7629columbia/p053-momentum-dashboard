@@ -50,7 +50,9 @@ def load():
         delong=pd.read_csv(REP / "delong.csv").set_index("signal"), mech=rd("mechanism_states.csv"), tvc=rd("time_varying_costs.csv"),
         tpr=rd("turnover_per_risk.csv"), vgrid=rd("value_cost_grid.csv"), selrob=rd("selected_robustness.csv"), capc=rd("capacity_curve.csv"),
         dmvs=json.loads((REP / "dm_vs_static.json").read_text()), vgate=json.loads((REP / "variance_gate.json").read_text()),
-        val2009=json.loads((REP / "rebound2009.json").read_text()))
+        val2009=json.loads((REP / "rebound2009.json").read_text()),
+        bper=pd.read_csv(REP / "bootstrap_by_period.csv", index_col=[0, 1]), french=pd.read_csv(REP / "french_benchmark.csv", index_col=0),
+        lev=pd.read_csv(REP / "leverage_cap.csv", index_col=0), split=json.loads((REP / "edge_split.json").read_text()))
 
 
 D = load()
@@ -249,6 +251,22 @@ with right:
     src(f"In bear-market rebounds the shorted losers carry a market beta of {beta['LOS']:.1f}, against {beta['WIN']:.1f} for winners (1927–2023): "
         "shorting the losers is a short position in a high-beta portfolio exactly when the market rebounds. Historical association, not a causal estimate.")
 
+fr = D["french"]
+st.markdown("### Our data against a public benchmark")
+left, right = st.columns([1.3, 1], gap="large")
+with left:
+    ctitle("Monthly WML: ours vs Kenneth French's momentum deciles", "· value-weighted, prior 12–2, top minus bottom decile, before costs")
+    html('<table class="cmp"><tr><th>Window</th><th>Months</th><th>Correlation</th><th>Sharpe, ours</th><th>Sharpe, French</th></tr>' +
+         "".join(f'<tr{" class=hl" if k == "2024-2026" else ""}><td>{lab}</td><td>{int(fr.loc[k, "months"])}</td><td><b>{fr.loc[k, "corr"]:.2f}</b></td>'
+                 f'<td>{fr.loc[k, "sharpe_ours"]:.2f}</td><td>{fr.loc[k, "sharpe_french"]:.2f}</td></tr>'
+                 for k, lab in [("1935-2023", "1935–2023, author series"), ("2005-2023", "2005–2023, author series"), ("2024-2026", "2024 – Mar 2026, our construction")]) +
+         "</table>")
+with right:
+    kpis([("Correlation with French, 1935–2023", f'{fr.loc["1935-2023", "corr"]:.2f}', "Author series; different universe and breakpoints"),
+          ("Correlation, 2024 – Mar 2026", f'{fr.loc["2024-2026", "corr"]:.2f}', "Our construction; only 27 months")], cols=1)
+    src("Our rebuild matches the authors' series at 0.98 (daily, 2006–2023). Against the public French deciles the long-sample correlation is high, but our "
+        "2024–26 construction tracks them less closely and earns more, so the extension is not out-of-sample confirmation. Report: Tables 28–29.")
+
 # ================= C · FINDINGS =================
 section("findings", "C · Accomplishment 2 · Candidate comparison", "Costs reorder the 15 candidates",
         f"All {n_rules} candidates share the same 23,126 trading days (1935–2023), with the same modelled trading, borrow, hedge and financing costs.")
@@ -389,11 +407,34 @@ with left:
     ctitle("Net Sharpe with 95% block-bootstrap interval", "· circular 21-day blocks, 2,000 draws")
     chart(f, "boot")
 with right:
-    lag = pd.read_csv(DATA / "execution_lag.csv").set_index(["strategy", "sample"]).loc[(DM, "1935-2023")]
+    lag = pd.read_csv(REP / "execution_lag_current.csv").set_index(["strategy", "sample"]).loc[(DM, "1935-2023")]
     kpis([("Difference, managed − static", f"+{dm_static.point:.2f}", f"95% CI {dm_static.lo95:.2f} to {dm_static.hi95:.2f}; no draw at or below zero"),
-          ("One extra day of execution delay", f'{lag["net Sharpe, base"]:.3f} → {lag["net Sharpe, +1 day"]:.3f}', "Managed WML net Sharpe, 1935–2023")], cols=1)
+          ("One extra day of execution delay", f'{lag["base"]:.3f} → {lag["plus one day"]:.3f}', "Managed WML net Sharpe, 1935–2023, same cost ledger")], cols=1)
     src(f"One-sided p ≈ {D['dmvs']['p_one_sided_normal']:.4f}, which survives a Bonferroni correction for 100 trials. Holds at 10 bp; under the doubled historical cost "
-        "schedule the edge disappears (below). Differences inside the top group are not significant. Report: Tables 24, 42.")
+        "schedule the edge disappears (below). Differences inside the top group are not significant. Report: Tables 24, 44.")
+
+st.markdown("### Does the edge hold in recent windows? Positive, but not significant on its own")
+bper = D["bper"]; lev = D["lev"]; spl = D["split"]
+WIN = [("1935-2023", "1935–2023 (selection)"), ("2006-2026", "Mar 2006 – Mar 2026"), ("2016-2026", "2016 – Mar 2026"), ("2024-2026", "2024 – Mar 2026")]
+left, right = st.columns([1.5, 1], gap="large")
+with left:
+    bb = pd.DataFrame([bper.loc[(k, "Managed WML - static WML")] for k, _ in WIN], index=[lab for _, lab in WIN])
+    f = go.Figure(go.Scatter(x=bb.point, y=bb.index, mode="markers+text", marker=dict(size=14, color=[NAVY, GREY, GREY, GREY]),
+                             error_x=dict(type="data", symmetric=False, array=bb.hi95 - bb.point, arrayminus=bb.point - bb.lo95, color="#6B7280", thickness=2, width=6),
+                             text=[f"{v:+.2f}" for v in bb.point], textposition="top center", hovertemplate="%{y}: %{x:.2f}<extra></extra>"))
+    f.add_vline(x=0, line_color=RED, line_dash="dot")
+    f = layout(f, 320, legend=False); f.update_layout(hovermode="closest"); f.update_yaxes(range=[3.5, -0.8])
+    f.update_xaxes(title="Managed minus static WML, net Sharpe (95% interval)", showgrid=True, gridcolor="#EEF0F3")
+    ctitle("Managed minus static WML by window", "· same bootstrap: circular 21-day blocks, 2,000 draws, 10 bp")
+    chart(f, "windows")
+with right:
+    kpis([("Where the edge comes from", f'{spl["gross_edge"]:.2f} → {spl["net_edge"]:.2f}', "Lead over static WML, gross → net Sharpe: timing, not lower costs"),
+          ("Exposure capped at 1×, 1935–2023", f'{lev.loc["1935-2023", "uncapped"]:.2f} → {lev.loc["1935-2023", "capped_1x"]:.2f}',
+           f'2006–2026: {lev.loc["2006-2026", "uncapped"]:.2f} → {lev.loc["2006-2026", "capped_1x"]:.2f}; no day above 1× since 2016')], cols=1)
+takeaway(f"Within March 2006 – March 2026 alone, managed WML leads static WML by {bper.loc[('2006-2026', 'Managed WML - static WML'), 'point']:.2f} "
+         f"(95% interval {bper.loc[('2006-2026', 'Managed WML - static WML'), 'lo95']:.2f} to {bper.loc[('2006-2026', 'Managed WML - static WML'), 'hi95']:.2f}): "
+         "the same direction, but twenty years cannot separate a lead of this size from zero. The long sample carries the evidence; a dated forward record is the test that remains. "
+         "Report: Tables 27, 45.")
 
 st.markdown("### The edge holds at modern trading costs")
 tvc = D["tvc"]; lr = D["legreb"].loc[DM]
@@ -416,7 +457,7 @@ with right:
 takeaway(f"At modern costs managed WML keeps its lead ({sens.loc[DM, 'all adverse']:.2f} with all adverse assumptions vs {sens.loc[SEL, 'all adverse']:.2f} for momentum + value). "
          f"Over 1935–2023 the edge depends on pre-1975 costs: under the doubled schedule managed WML loses money ({tvc.loc[DM, 'High schedule (x2 pre-2000)']:.2f}) "
          f"and ranks below static WML. Main results exclude the daily rebalancing of the two legs; charging it lowers managed WML at 75/30/10 bp to "
-         f"{lr['SR 75/30/10 bp +hi']:.2f}–{lr['SR 75/30/10 bp +lo']:.2f} (Table 43).")
+         f"{lr['SR 75/30/10 bp +hi']:.2f}–{lr['SR 75/30/10 bp +lo']:.2f} (Table 46).")
 
 st.markdown("#### Try it: reprice the stored positions under your own fees")
 a, b_, c, d = st.columns(4)
@@ -474,7 +515,7 @@ with left:
     f = layout(f, 300); f.update_layout(barmode="group", hovermode="closest"); f.update_yaxes(title="Approximate net Sharpe", range=[0, .75])
     chart(f, "capcurve")
     src("Approximation: positions held fixed, assumed impact coefficient (η = 0.5), no delay cost; not a promise of achievable returns. Capacity is a tail criterion: "
-        "the 95th-percentile month fully executed at 10% of daily volume. Occudo’s fills would calibrate the impact model. Report: Tables 40–41, Figure 11.")
+        "the 95th-percentile month fully executed at 10% of daily volume. Occudo’s fills would calibrate the impact model. Report: Tables 42–43, Figure 11.")
 with right:
     ctitle("What Occudo can use today", "· for research and forward simulation; nothing here has live fills")
     html('<table class="cmp wrap"><tr><th>Status</th><th>Component</th></tr>'
@@ -502,7 +543,7 @@ with left:
     ctitle("Crash-month AUC on the same months")
     chart(f, "auc")
     src(f"DeLong paired tests on the same months: no signal beats market variance; VIX matches it (p = {dl.loc['vix', 'DeLong p']:.2f}). Nominal tests, months treated as independent. "
-        "Crash months: authors’ monthly series, our construction from 2024. This is about ranking crash months; M3 gating still traded slightly better than a variance-only gate. Report: Table 37.")
+        "Crash months: authors’ monthly series, our construction from 2024. This is about ranking crash months; M3 gating still traded slightly better than a variance-only gate. Report: Table 39.")
 with right:
     mu = h_full.loc["skt: mu+risk"]
     f = go.Figure(go.Bar(x=["Gross", "Net of costs"], y=[mu["Sharpe gross"], mu["Sharpe net"]], marker_color=[GREY, NAVY],
@@ -602,7 +643,7 @@ with st.expander(f"All {n_rules} candidates: net Sharpe, turnover and drawdown, 
             st.dataframe(hh.rename(index=NICE).round(3), width="stretch")
     st.dataframe(table("I_summary.xlsx", "sensitivity_2006-2026").rename(index=NICE).round(3), width="stretch")
     st.caption("Cost sensitivity, Mar 2006 – Mar 2026: base, 20 bp, pre-2006 turnover ×1.5, borrow ×2, 1% financing, tradable hedges, all adverse.")
-with st.expander("Daily leg rebalancing bound (Table 43)"):
+with st.expander("Daily leg rebalancing bound (Table 46)"):
     st.dataframe(D["legreb"].rename(index=NICE).round(3), width="stretch")
     st.caption("The ledger does not charge the daily reset of the two legs; the bounds charge it at the neutrality (lo) and full (hi) rates.")
 with st.expander("Equal-risk and gating controls (Tables 5–7)"):
@@ -618,7 +659,7 @@ with st.expander("Methodology, definitions and data"):
 
 **Selection rule (as recorded):** adjusted p < 0.05 against static WML and no deeper drawdown; among rules not significantly different from the highest Sharpe (p > 0.10), the lowest turnover. The rule selected momentum + value; we recommend managed WML because turnover compared at equal risk reverses the ranking.
 
-**Limitations:** 1935–2023 used for selection among {n_rules} rules; the value candidate was added after its results were seen. Jan 2024 – Mar 2026 is an observed extension, not a holdout. Data end March 31, 2026.
+**Limitations:** 1935–2023 used for selection among {n_rules} rules; the value candidate was added after its results were seen. Managed WML's lead over static WML is not statistically significant within 2006–2026 alone. Jan 2024 – Mar 2026 is an observed extension, not a holdout; our construction for it correlates 0.72 with the French momentum deciles. Data end March 31, 2026.
 
 **Data on this site:** monthly returns, summary statistics and result tables only. CRSP, RavenPack and Bloomberg inputs are licensed and are not included.""")
     st.download_button("Download monthly net returns, 15 rules (CSV)", (DATA / "monthly_net_returns.csv").read_bytes(), "p053_monthly_net_returns.csv", "text/csv")
