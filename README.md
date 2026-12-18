@@ -3,7 +3,7 @@
 Public website for the Columbia IEOR E4511 project p053 (sponsor: Occudo), December 2026.
 Two pages:
 
-- **Final presentation**: sections A–F of the final presentation, with numbers from the final report.
+- **Final report**: results in sections A–F, with numbers from the final report.
 - **Occudo technical review**: seven workstreams (data, scaling rules, skew-t, costs, crash signals, selection, decay and execution).
 
 Main result: managed WML (Daniel–Moskowitz scaling, rebalanced monthly) has net Sharpe 1.09 vs 0.64 for static WML over 1935–2023 at 10 bp costs

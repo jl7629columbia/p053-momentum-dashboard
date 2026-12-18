@@ -1,4 +1,4 @@
-"""IEOR E4511 p053 final presentation page: managing momentum's crash risk, from backtest to implementation.
+"""IEOR E4511 p053 final report page: managing momentum's crash risk, from backtest to implementation.
 
 Numbers follow the final report (December 2026). The page reads a public, summary-only bundle:
 monthly series, precomputed tables and summary statistics. No daily or stock-level data are included.
@@ -171,7 +171,7 @@ RM = {"managed": "Managed WML (monthly DM2016)", "combo": "Momentum + value (sel
 # ================= A · EXECUTIVE SUMMARY =================
 NAV = [("summary", "A Summary"), ("approach", "B Approach"), ("findings", "C Findings"), ("value", "C Value"), ("validation", "C Validation"),
        ("failures", "D What failed"), ("next", "E Next semester"), ("closing", "F Closing")]
-html('<div class="mast" id="summary"></div><div class="course">Columbia University · IEOR E4511 · Project p053 · Final presentation</div>'
+html('<div class="mast" id="summary"></div><div class="course">Columbia University · IEOR E4511 · Project p053 · Final report</div>'
      '<div class="project"><b>Portfolio Hedging and Timing for Momentum Strategies</b></div>'
      '<div class="project" style="margin-top:.1rem">Sponsor: Occudo</div>'
      '<div class="team">' + "".join(f'<div class="member"><div class="av" style="background:{bg}">{e}</div><div><b>{n}</b><span>{u}</span></div></div>' for n, u, e, bg in TEAM) + '</div>'
