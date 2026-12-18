@@ -120,7 +120,7 @@ html('<div class="pipe2"><span>A · CRSP build</span><i>→</i><span>B2 · scali
 agenda = [(1, "A", "Daily WML correlation with author series", "0.982", "Validated"),
           (2, "B2", "Replication error vs. author code, 8 series", "0.0", "Validated"),
           (3, "C, D-fix", "Pre-selected skew-t fix, 2024 – Mar 2026 Sharpe", "−1.80 → +0.52", "Exploratory"),
-          (4, "D, G", "DM2016 breakeven cost vs. WML, full convention", "~64 bp", "Assumption-based"),
+          (4, "D, G", "Cost at which daily DM2016’s net Sharpe lead over static WML reaches zero", "~64 bp", "Assumption-based"),
           (5, "E, F, H", "Crash-model AUC, combined vs. market variance", "0.76 vs. 0.79", "Exploratory"),
           (6, "I", "Managed WML net Sharpe 1935–2023 (recommended)", f"{head.loc[SEL, 'Sharpe net']:.2f}", "Final; 15 candidates"),
           (7, "J, K", "DM2016 timing gain, pre- vs. post-2016", "+0.49 vs. +0.23", "Exploratory")]
@@ -142,7 +142,6 @@ L = lag.set_index(["strategy", "sample"])
 LC = pd.read_csv(DATA / "report" / "execution_lag_current.csv").set_index(["strategy", "sample"])   # re-run inside the final cost ledger (report Table 44)
 sel_full, sel_live = LC.loc[(SEL, "1935-2023")].rename({"base": "net Sharpe, base", "plus one day": "net Sharpe, +1 day"}), \
     LC.loc[(SEL, "2006-2026")].rename({"base": "net Sharpe, base", "plus one day": "net Sharpe, +1 day"})
-mu = L.loc[("skt: mu+risk", "1935-2023")]
 q = qd.set_index("construction")
 dec, qui = q.iloc[0], q.iloc[1]
 lbs = lb[lb.variant == "risk z-score | signed"].set_index("look-back (years)")
@@ -154,13 +153,20 @@ html('<div class="kpis">'
      '</div>')
 t1, t2, t3 = st.tabs(["Execution lag", "Quintiles vs. deciles", "Look-back windows"])
 with t1:
-    pick = [SEL, "DM2016", "BS2015", "cdVol", BASE, "skt: mu+risk"]
-    d = L.xs("1935-2023", level="sample").loc[pick]
-    rows = "".join(f'<tr class="{"hl" if s == SEL else ""}"><td>{s}</td><td>{r["net Sharpe, base"]:.3f}</td><td>{r["net Sharpe, +1 day"]:.3f}</td><td>{r["change"]:+.3f}</td></tr>' for s, r in d.iterrows())
-    ctitle("Net Sharpe with one extra trading day before a new position earns", "· 1935–2023, full cost convention")
-    html(f'<table class="cmp"><tr><th>Strategy</th><th>Base</th><th>+1 day</th><th>Change</th></tr>{rows}</table>')
+    pick = [SEL, "DM2016", "BS2015", "Dynamic half WML + half HML Devil", BASE, "skt: mu+risk"]
+    NM = {SEL: "Managed WML (monthly DM2016)", "DM2016": "Daily DM2016", "BS2015": "BS2015 vol scaling",
+          "Dynamic half WML + half HML Devil": "Momentum + value", BASE: "Static WML", "skt: mu+risk": "Skew-t: μ + risk"}
+    def cells(s, smp):
+        r = LC.loc[(s, smp)]
+        return f'<td>{r["base"]:.3f}</td><td>{r["plus one day"]:.3f}</td><td>{r["change"]:+.3f}</td>'
+    rows = "".join(f'<tr class="{"hl" if s == SEL else ""}"><td>{NM[s]}</td>{cells(s, "1935-2023")}{cells(s, "2024-2026")}</tr>' for s in pick)
+    ctitle("Net Sharpe with one extra trading day before a new position earns", "· final cost ledger, report Table 44")
+    html('<table class="cmp"><tr><th></th><th colspan="3">1935–2023</th><th colspan="3">2024 – Mar 2026</th></tr>'
+         f'<tr><th>Strategy</th><th>Base</th><th>+1 day</th><th>Change</th><th>Base</th><th>+1 day</th><th>Change</th></tr>{rows}</table>')
+    mu = LC.loc[("skt: mu+risk", "1935-2023")]
     src("Base: weight set at the close of day t−1 earns day t. Lagged: the same weight first earns day t+1; trading costs, borrow and financing shift with it. "
-        f"Fast skew-t μ+risk falls from {mu['net Sharpe, base']:.2f} to {mu['net Sharpe, +1 day']:.2f}; monthly DM2016 is unaffected.")
+        f"Fast skew-t μ+risk falls from {mu['base']:.2f} to {mu['plus one day']:.2f}; for monthly managed WML the change is below 0.005 in every window, "
+        "in either direction, so the delay neither helps nor hurts.")
 with t2:
     rows = "".join(f"<tr><td>{i}</td><td>{int(r['avg. stocks in the two legs']):,}</td><td>{r['annual mean %']:.1f}%</td><td>{r['annual vol %']:.1f}%</td><td>{r['Sharpe']:.2f}</td>"
                    f"<td>{r['max DD %']:.0f}%</td><td>{int(r['months below -10%'])}</td></tr>" for i, r in q.iterrows())
@@ -365,7 +371,7 @@ close([("Persistent false crash alarms in 2024–26", "σ trended up from around
 right = workstream(4, "Notebooks D, G · 04, 07", ("Assumption-based", False),
     "Full cost convention cuts DM2016 breakeven from ~250 bp to ~64 bp; ranking holds under borrow stress",
     "Objective: measure what survives realistic trading costs, borrow fees, execution delay and factor hedging.",
-    [("DM2016 breakeven vs. WML", "~64 bp", "Full convention, 2006–26; ~250 bp paper convention"),
+    [("Daily DM2016: lead over static WML gone at", "~64 bp", "Net Sharpe difference = 0, full convention, 2006–26; ~250 bp paper convention. Not the 83 bp in the report summary, where managed WML’s own mean net return reaches zero"),
      ("DM2016 Sharpe, tiered borrow", "0.50", "2006–26; 0.44 under 2x fee stress"),
      ("WML in spring 2009, 3-factor hedged", "−58%", "vs. −76% unhedged")],
     ["Paper convention charges position changes only; full convention adds monthly re-sort turnover from the A ledger (2006 – Mar 2026).",
@@ -406,7 +412,7 @@ ms = table("E_summary.xlsx", "WML by market state")
 right = workstream(5, "Notebooks E, F, H · 05, 06, 08", ("Exploratory", False),
     "Crash risk concentrates in panic states; warning and crowding models add little beyond market variance",
     "Objective: identify the drivers of momentum crashes and test whether crowding or a combined model provides tradable early warning.",
-    [("Crash frequency, panic vs. normal", f"{ms.iloc[0]['crash_months_pct']:.0f}% vs. {ms.iloc[3]['crash_months_pct']:.0f}%", "Months with WML below −10%, 1929–2023"),
+    [("Crash frequency, panic vs. normal", f"{ms.iloc[0]['crash_months_pct']:.0f}% vs. {ms.iloc[3]['crash_months_pct']:.0f}%", "Months with WML below −10%, Jan 1931 – Mar 2026"),
      ("Crash-model AUC, out of sample", "0.76", "Combined model vs. 0.79 for market variance alone"),
      ("Turnover-crowding AUC", "0.47", "2006–2026; below a random ranking")],
     ["Conditional betas by leg in bear markets (Daniel–Moskowitz Table 2; Newey–West, 3 lags); panic regression on bear × market variance.",

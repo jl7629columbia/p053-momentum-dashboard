@@ -17,4 +17,5 @@ with st.sidebar:
     st.caption("Final report: results in sections A–F, numbers from the final report. "
                "Occudo technical review: seven workstreams with methods, issues and follow-ups.")
     st.caption("Summary results only: monthly series and result tables. No licensed daily or stock-level data.")
+    st.caption("Release: final, December 17, 2026 · matches the 39-page final report (PDF in the code repository).")
 page.run()

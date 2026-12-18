@@ -205,9 +205,9 @@ html(f'<div class="hero-note">Shaded window: managed WML {reb[DM]:+.1%}, momentu
      'Net of 10 bp per dollar traded and borrow fees. Part of the gap reflects lower average risk. Source: CRSP, Kenneth French Data Library, AQR, team analysis.</div>')
 html('<div class="tiles">'
      f'<div class="tile"><div class="t">1 · A validated, cost-aware platform</div><div class="big">{n_rules} rules on one ledger and one calendar</div>'
-     f'<p>{steps_ok} of {len(steps)} automated validation checks pass; one command reproduces every figure.</p></div>'
+     f'<p>{steps_ok} of {len(steps)} automated validation checks pass; figures and tables are rebuilt from saved results by script (see the code repository).</p></div>'
      f'<div class="tile"><div class="t">2 · A primary rule: managed WML</div><div class="big">Daniel–Moskowitz scaling, rebalanced monthly; {h_full.loc[DM, "Sharpe net"]:.2f} net Sharpe</div>'
-     '<p>Holds at modern trading costs; over 1935–2023 the edge over static holding depends on how high costs were before 1975.</p></div>'
+     '<p>Higher net Sharpe than static WML in 2006–2026, also under adverse costs, though that lead alone is not significant; over 1935–2023 the edge depends on how high costs were before 1975.</p></div>'
      f'<div class="tile"><div class="t">3 · Value as a crash offset</div><div class="big">Correlation {D["mech"].loc["Bear-market rebounds (market up)", "Corr(WML, HML Devil)"]:.2f} with momentum in bear-market rebounds</div>'
      '<p>Value-sleeve turnover and borrow are assumptions: AQR publishes HML Devil as factor returns, without holdings.</p></div></div>')
 
@@ -437,8 +437,9 @@ takeaway(f"Within March 2006 – March 2026 alone, managed WML leads static WML 
          "the same direction, but twenty years cannot separate a lead of this size from zero. The long sample carries the evidence; a dated forward record is the test that remains. "
          "Report: Tables 27, 45.")
 
-st.markdown("### The edge holds at modern trading costs")
+st.markdown("### At modern costs managed WML stays ahead, but the recent lead alone is not significant")
 tvc = D["tvc"]; lr = D["legreb"].loc[DM]
+csp = pd.read_csv(REP / "cost_schedule_split.csv", index_col=0)
 left, right = st.columns(2, gap="large")
 with left:
     ctitle("Net Sharpe 1935–2023 by cost schedule", "· bp per dollar before 1975 / 1975–99 / from 2000")
@@ -455,9 +456,11 @@ with right:
                           text=[f"{sens.loc[n, s[0]]:.2f}" for s in sc], textposition="outside", cliponaxis=False) for n in [DM, SEL, BASE]])
     f = layout(f, 320); f.update_layout(barmode="group", hovermode="closest"); f.update_yaxes(title="Net Sharpe")
     chart(f, "scen")
-takeaway(f"At modern costs managed WML keeps its lead ({sens.loc[DM, 'all adverse']:.2f} with all adverse assumptions vs {sens.loc[SEL, 'all adverse']:.2f} for momentum + value). "
+takeaway(f"Managed WML’s net Sharpe was higher in 2006–2026, including under the adverse cost scenario ({sens.loc[DM, 'all adverse']:.2f} vs {sens.loc[SEL, 'all adverse']:.2f} for momentum + value "
+         f"and {sens.loc[BASE, 'all adverse']:.2f} for static WML). At base costs, the 95% interval for its lead over static WML includes zero (Table 27). "
          f"Over 1935–2023 the edge depends on pre-1975 costs: under the doubled schedule managed WML loses money ({tvc.loc[DM, 'High schedule (x2 pre-2000)']:.2f}) "
-         f"and ranks below static WML. Main results exclude the daily rebalancing of the two legs; charging it lowers managed WML at 75/30/10 bp to "
+         f"and ranks below static WML. Doubling only the pre-1975 cost (150/30/10 bp) is enough: the lead over static WML moves from "
+         f"{csp.loc['Managed WML - static WML', '75/30/10 bp']:+.2f} to {csp.loc['Managed WML - static WML', '150/30/10 bp']:+.2f}. Main results exclude the daily rebalancing of the two legs; charging it lowers managed WML at 75/30/10 bp to "
          f"{lr['SR 75/30/10 bp +hi']:.2f}–{lr['SR 75/30/10 bp +lo']:.2f} (Table 46).")
 
 st.markdown("#### Try it: reprice the stored positions under your own fees")
@@ -471,7 +474,9 @@ res = {LABEL[n]: sharpe_from_model(pk, n, fee, lb / 100, .005, vb / 100) for n i
 g, m = st.columns([2.2, 1], gap="large")
 with g:
     a0, z0 = {"1935-2023": ("1935-01", "2023-12"), "2006-2026": ("2006-03", "2026-03"), "2024-2026": ("2024-01", "2026-03")}[pk]
-    q = pd.DataFrame({LABEL[n]: monthly_under(n, fee, lb / 100, .005, vb / 100) for n in [DM, SEL, BASE]}).loc[a0:z0]
+    # Actual monthly net returns at the report's fees, plus the monthly change in fees when the sliders move
+    q = pd.DataFrame({LABEL[n]: D["monthly"][n] + monthly_under(n, fee, lb / 100, .005, vb / 100) - monthly_under(n, 10, .015, .005, .015)
+                      for n in [DM, SEL, BASE]}).loc[a0:z0]
     w = (1 + q).cumprod()
     f = go.Figure([go.Scatter(x=pd.to_datetime(w.index), y=w[n], name=n, line=dict(color=COLOR[n], width=3 if n == MANAGED else 2.2)) for n in [MANAGED, COMBO, PLAIN]])
     f = layout(f, 300); f.update_yaxes(type="log" if pk == "1935-2023" else "linear", title="Growth of $1" + (" (log scale)" if pk == "1935-2023" else ""))
@@ -481,7 +486,8 @@ with m:
         st.metric(f"{n} · net Sharpe", f"{res[n][0]:.2f}", f"{res[n][0] - sharpe_from_model(pk, {v: k for k, v in LABEL.items()}[n], 10, .015, .005, .015)[0]:+.2f} vs base",
                   delta_color="normal")
 src("Positions held fixed; only fee assumptions change (winner-leg borrow 0.5% p.a. when exposure is negative). Net Sharpe is exact, computed from stored summary statistics of the "
-    "daily cost components; the growth curve is a monthly approximation. Default settings reproduce the report.")
+    "daily cost components. The growth curve is the actual monthly net return at the report’s fees (the downloadable CSV); when you change a fee, "
+    "the change in monthly fee charges is added to it, an approximation. Default settings reproduce the report.")
 
 st.markdown("### Stability, capacity and what Occudo can use today")
 left, right = st.columns(2, gap="large")
